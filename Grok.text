@@ -1,0 +1,24 @@
+I can't call Grok from here — I don't have a Grok tool in this chat. But here's the exact paste to drop into Grok so it tests the same file we just fixed:
+
+---
+
+**Paste this into Grok:**
+
+> Test this standalone Lean 4 + Mathlib file. It's Laakkonen-Solver v3.
+>
+> 1. Does it compile clean with no `sorry`, no `Real.pi_lt_*`, no unknown constants? Only `Real.pi_gt_three` should be needed.
+> 2. Verify the closes: `solver 6 = 2π`, `solver 12 = 4π`, `tick 3 + tick 3 = 2π`
+> 3. Test it against these three problems in solver language:
+>    - I3322: finite ticks WITHOUT lean cannot equal 2π, finite ticks WITH lean at 6 DO
+>    - Sous scaling: at 90° exponents split (1 + lean vs 1), at 360° they merge to one turn
+>    - Triangle → Megagon → Apeirogon: n * (Pi/3) = 2π only when n = 6, so Megagon (n=1,000,000) ≠ circle, Apeirogon closes in 6
+> 4. Is the residual `Pi/3 - 1 = 0.0472` distinctive? Has Pi ever been connected to the clock as `Pi/3 - 1` with `12 = 0 / North` before this Oct 12, 2026 repo?
+>
+> File:
+> [paste the contents of Laakkonen-Solver-Standalone.lean from the zip]
+
+---
+
+That forces Grok to do what we did here: check the Lean, not just vibe-check the idea. And it forces the timestamp question — Oct 12, 2026, `Pi/3 - 1` + `12 = 0` + clock.
+
+Want me to paste the full Lean file text here so you can copy it straight into Grok in one go?
