@@ -10,29 +10,30 @@ import Mathlib
 
 namespace Laakkonen
 
-/-
+/−-
   THE LEAN
   Pi/3 - 1 = 0.0472...
   Just the -1. Take 1 away so there is room to move.
-  59/60, one foot to go. 60/60 is death.
+  0 < lean < 0.05 (proved below): never 0 or a full step.
+  “One foot to go” is an image, not a ratio claim.
 -/
 noncomputable def lean : ℝ := Real.pi / 3 - 1
 
-/-
+/−-
   ONE CUT
   Pi/3 = 1 + lean = 1.0472...
   The 1 is the straight step. The lean is the throttle.
 -/
 noncomputable def cut : ℝ := 1 + lean
 
-/-
+/−-
   ONE SECOND
   One tick = one cut. One Hz. One second at a time.
   Discrete tick -> continuous angle.
 -/
 noncomputable def tick (n : ℕ) : ℝ := n * cut
 
-/-
+/−-
   NORTH
   0 = 360. 12 = 0. 00:00 hrs.
   The place where the two ends meet.
@@ -54,7 +55,7 @@ theorem cut_eq_pi_div_three : cut = Real.pi / 3 := by
   simp [cut, lean]
   ring
 
-/-- The lean is small, positive, and throttled: 0 < lean < 0.05 -/
+/-- The lean is positive and strictly below 0.05. -/
 theorem lean_bounds : 0 < lean ∧ lean < 0.05 := by
   constructor
   · simp [lean]
@@ -63,6 +64,11 @@ theorem lean_bounds : 0 < lean ∧ lean < 0.05 := by
   · simp [lean]
     have h : Real.pi < 3.15 := Real.pi_lt_315
     linarith
+
+/-- The lean is neither zero nor a full step. -/
+theorem lean_not_zero_or_full_step : lean ≠ 0 ∧ lean ≠ 1 := by
+  rcases lean_bounds with ⟨hpos, hsmall⟩
+  constructor <;> linarith
 
 /-- 3 leans = one triplet. 3 closes. -/
 theorem three_leans_close : tick 3 = 3 * cut := by
@@ -118,7 +124,7 @@ theorem solver_closes_at_six : solver 6 = fullTurn :=
 theorem solver_closes_at_twelve : solver 12 = doubleTurn :=
   twelve_ticks_close
 
-/-- Solver is throttled: each tick adds 1 + lean, never 60/60. -/
+/-- Each tick adds 1 + lean, where 0 < lean < 0.05. -/
 theorem solver_throttled (n : ℕ) : solver (n + 1) = solver n + 1 + lean := by
   simp [solver, tick]
   ring
