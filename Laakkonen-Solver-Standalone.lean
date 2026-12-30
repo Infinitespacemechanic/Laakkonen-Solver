@@ -68,7 +68,11 @@ theorem lean_bounds : 0 < lean ∧ lean < 0.05 := by
 /-- The lean is neither zero nor a full step. -/
 theorem lean_not_zero_or_full_step : lean ≠ 0 ∧ lean ≠ 1 := by
   rcases lean_bounds with ⟨hpos, hsmall⟩
-  constructor <;> linarith
+  constructor
+  · intro hzero
+    linarith
+  · intro hfull
+    linarith
 
 /-- 3 leans = one triplet. 3 closes. -/
 theorem three_leans_close : tick 3 = 3 * cut := by
