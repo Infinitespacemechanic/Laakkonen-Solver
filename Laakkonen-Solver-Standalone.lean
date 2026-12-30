@@ -10,30 +10,30 @@ import Mathlib
 
 namespace Laakkonen
 
-/−-
+/-
   THE LEAN
   Pi/3 - 1 = 0.0472...
   Just the -1. Take 1 away so there is room to move.
   0 < lean < 0.05 (proved below): never 0 or a full step.
-  “One foot to go” is an image, not a ratio claim.
+  "One foot to go" is an image, not a ratio claim.
 -/
 noncomputable def lean : ℝ := Real.pi / 3 - 1
 
-/−-
+/-
   ONE CUT
   Pi/3 = 1 + lean = 1.0472...
   The 1 is the straight step. The lean is the throttle.
 -/
 noncomputable def cut : ℝ := 1 + lean
 
-/−-
+/-
   ONE SECOND
   One tick = one cut. One Hz. One second at a time.
   Discrete tick -> continuous angle.
 -/
 noncomputable def tick (n : ℕ) : ℝ := n * cut
 
-/−-
+/-
   NORTH
   0 = 360. 12 = 0. 00:00 hrs.
   The place where the two ends meet.
